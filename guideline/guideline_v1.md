@@ -1,5 +1,6 @@
-# Guideline v1
+# Annotation Guideline v1
 
-Based on v0 + approved changes in `changelog.md`.
+**Trạng thái:** Chưa hoàn tất. Hiện chưa ghi nhận thay đổi nào được coach chấp thuận.
 
-_TBD after Task 5._
+Sau khi có form được duyệt, cập nhật quy tắc từ guideline v0 tại đây và ghi mã form tương ứng trong
+`changelog.md`.

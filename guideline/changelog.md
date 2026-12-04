@@ -1,5 +1,5 @@
-# Changelog
+# Guideline Changelog
 
-| Version | Rule changed | Old → New | Form ID (CR) | Coach status |
+| Version | Rule Changed | Old → New | Change Request ID | Coach Status |
 |---|---|---|---|---|
-| v0 → v1 | | | CR-team-01 | |
+| v0 → v1 | Chưa có thay đổi được xác nhận | Chưa cập nhật | Chưa có | Chưa ghi nhận form được duyệt |

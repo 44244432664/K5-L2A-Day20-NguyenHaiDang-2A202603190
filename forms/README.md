@@ -1,7 +1,19 @@
-# Guideline change proposals (≥ 3, ≥ 1 approved)
+# Guideline Change Requests
 
-One file per form: `CR-<team>-<n>.md` with the columns below (mirror of the class Google Form).
+Nhóm cần gửi ít nhất 3 đề xuất, trong đó có ít nhất 1 đề xuất được coach chấp thuận.
 
-cr_id, team, proposer, evidence (clip + frames), current_rule, problem, proposed_rule, impact, status (coach), coach_note (coach)
+Tạo một file cho mỗi form theo tên `CR-<nhóm>-<số thứ tự>.md`, ví dụ `CR-HaiDang-01.md`.
+Mỗi form cần có các trường:
 
-Evidence example: `c03 f08–f15` (blur plates/faces).
+| Field | Description |
+|---|---|
+| `cr_id` | Mã đề xuất, ví dụ `CR-HaiDang-01` |
+| `team`, `proposer` | Tên nhóm và người đề xuất |
+| `evidence` | Bằng chứng, mã clip và số frame |
+| `current_rule` | Quy tắc hiện tại trong guideline |
+| `problem` | Vấn đề và cách hiểu khác nhau |
+| `proposed_rule` | Quy tắc đề xuất, cụ thể và có thể kiểm tra |
+| `impact` | Lớp/track bị ảnh hưởng và ước lượng số lượng |
+| `status`, `coach_note` | Coach ghi trạng thái và lý do |
+
+Ví dụ bằng chứng: `c03 f08-f15`. Làm mờ biển số và khuôn mặt trong ảnh minh hoạ trước khi gửi.

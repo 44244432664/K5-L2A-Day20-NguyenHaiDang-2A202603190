@@ -3,6 +3,10 @@ raw/*
 !raw/.gitkeep
 *.mp4
 *.mov
+/frames/
+/contact_sheet.jpg
+/sources.csv
+/prelabel/*.xml
 __pycache__/
 .venv/
 .DS_Store

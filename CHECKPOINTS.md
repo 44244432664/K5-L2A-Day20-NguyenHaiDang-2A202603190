@@ -1,135 +1,131 @@
-# Mốc kiểm tra trong buổi
+# Lab Checkpoints
 
 ## 09:30 - Kickoff
 
-Nhóm phải:
+Nhóm cần:
 
-- Chia vai.
+- Phân công vai trò.
 - Xác nhận mọi người truy cập được CVAT và thư mục Drive.
-- Kiểm tra ffmpeg.
-- Xác nhận nguồn video của từng người.
+- Kiểm tra `ffmpeg`.
+- Xác nhận nguồn video của từng thành viên.
 
-Kết quả: vai hoàn chỉnh và danh sách video ban đầu.
+**Kết quả cần có:** phân vai hoàn chỉnh và danh sách video ban đầu.
 
-## 09:40 - Bắt đầu Task 0
+## 09:40 - Start Task 0
 
-Nhóm phải:
+Nhóm cần:
 
 - Gom 10 video.
-- Loại video không đạt.
-- Chọn 10 đoạn 4 giây.
-- Chọn 2 overlap clip.
+- Loại video không đạt yêu cầu.
+- Chọn 10 đoạn video dài 4 giây.
+- Chọn 2 clip overlap.
 
-## 10:05 - Checkpoint dữ liệu
+## 10:05 - Data Checkpoint
 
-Coach kiểm:
+Coach kiểm tra:
 
-- Đủ 10 clip x 20 frame.
+- Đủ 10 clip × 20 frame.
 - Có đủ 4 loại cảnh bắt buộc.
-- `sources.csv` có nguồn và giấy phép hoặc đồng ý.
+- `sources.csv` có nguồn và giấy phép/đồng ý.
 - Không có clip quay khi người quay đang lái xe.
-- Frame rộng 1280 px, đúng tên và thứ tự.
+- Frame rộng 1280 px, tên và thứ tự đúng.
 
-Nhóm chuẩn bị trả lời:
+Nhóm cần chuẩn bị trả lời:
 
-- Nhóm đã loại clip nào?
+- Đã loại clip nào?
 - Vì sao loại clip đó?
-- Clip nào được chọn làm overlap?
+- Đã chọn clip nào làm overlap?
 
-Nếu trễ:
+Nếu bị trễ:
 
-- Từ 8 clip hợp lệ trở lên: làm tiếp với 8 clip và ghi vào memo.
-- Dưới 8 clip: nhận gói dữ liệu dự phòng, tối đa 3/10 điểm thu thập.
+- Có từ 8 clip hợp lệ trở lên: tiếp tục với số clip đó và ghi vào biên bản quyết định.
+- Có dưới 8 clip: nhận gói dữ liệu dự phòng, điểm thu thập dữ liệu tối đa 3/10.
 
 Sau 10:05 không thu thập thêm clip.
 
-## 10:20 - Checkpoint guideline
+## 10:20 - Guideline Checkpoint
 
 Guideline v0 cần có:
 
-- Danh sách 4-5 lớp.
+- Danh sách 4-5 lớp nhãn.
 - Vùng không gán.
-- Quy tắc track và thuộc tính.
-- Các ca chưa rõ.
+- Quy tắc về track và thuộc tính.
+- Danh sách các trường hợp chưa rõ.
 
-## 10:35 - Bắt đầu Round 1
+## 10:35 - Start Round 1
 
-Mỗi annotator bắt đầu gán độc lập.
+Mỗi annotator bắt đầu gán nhãn độc lập.
 
-Không trao đổi với nhau khi gán overlap clip.
+Không trao đổi với nhau trong khi gán clip overlap.
 
-Nếu trễ quá 5 phút ở Task 3:
+Nếu Task 3 trễ hơn 5 phút:
 
-- Bớt clip riêng.
-- Không bớt Task 4.
-- Không bớt Task 5.
-- Không bớt overlap clip.
+- Giảm số clip riêng.
+- Không bỏ Task 4.
+- Không bỏ Task 5.
+- Không bỏ clip overlap.
 
-## 11:05 - Checkpoint đồng thuận v0
+## 11:05 - Agreement Checkpoint v0
 
-Nhóm phải có:
+Nhóm cần có:
 
 - F1 theo lớp.
-- Độ lệch đường vạch.
+- Độ lệch đường polyline.
 - Cohen's kappa.
-- ID switch.
-- Flicker.
-- 3 chỗ đồng thuận thấp nhất.
+- Số lần ID switch.
+- Tỷ lệ flicker.
+- Ba vị trí có mức đồng thuận thấp nhất.
 
-## 11:30 - Checkpoint edge case
+## 11:30 - Edge Case Checkpoint
 
-Coach duyệt form.
-
-Mỗi form cần:
+Coach xem xét các form đề xuất. Mỗi form cần có:
 
 - Bằng chứng clip/frame.
 - Quy tắc hiện tại.
 - Quy tắc đề xuất.
 - Ảnh hưởng đến nhãn đã gán.
 
-Trạng thái:
+Trạng thái xử lý:
 
-- `Approve`: thêm vào guideline v1.
-- `Need info`: bổ sung bằng chứng.
+- `Approve`: đưa vào guideline v1.
+- `Need info`: bổ sung bằng chứng/thông tin.
 - `Reject`: không thêm vào guideline.
 
-## 11:50 - Bắt đầu Round 2
+## 11:50 - Start Round 2
 
-Nhóm phải đổi vai.
+Nhóm đổi vai. Reviewer chốt team-gold từ các bản gán trên clip overlap.
 
-Reviewer chốt team-gold từ các bản overlap.
+## 12:10 - QC Checkpoint
 
-## 12:10 - Checkpoint QC
+Nhóm cần có:
 
-Tối thiểu:
+- Mẫu kiểm ít nhất 60 nhãn.
+- Mã lỗi được ghi đầy đủ.
+- Kiểm tra các mã QCD-25 đến QCD-27.
+- Biên bản quyết định gồm 5 dòng.
+- Quyết định `Release`/`Hold`/`Rework`.
 
-- Mẫu kiểm từ 60 nhãn.
-- Ghi đầy đủ mã lỗi.
-- Kiểm mã QCD-25 đến QCD-27.
-- Có memo 5 dòng.
-- Có quyết định Release/Hold/Rework.
+## 12:20 - Presentation Checkpoint
 
-## 12:20 - Checkpoint present
+Bài trình bày 5 slide cần có:
 
-Slide 5 trang phải có:
-
-- Dữ liệu/pre-label.
-- Quy trình/phân vai.
+- Dữ liệu và pre-label.
+- Quy trình và phân vai.
 - IAA v0/v1.
-- Edge case/form.
-- Quyết định/bài học.
+- Ca khó và form đề xuất.
+- Quyết định và bài học.
 
-## 12:50 - Nộp bài
+## 12:50 - Submission
 
 Nộp đầy đủ:
 
-- Nhãn và export CVAT.
+- Nhãn và file export CVAT.
 - Guideline và changelog.
-- IAA report.
-- Pre-label report.
-- Edge-case log.
-- QC2 sheet.
-- Decision memo.
-- Slide.
+- Báo cáo IAA.
+- Báo cáo pre-label.
+- Danh sách ca khó.
+- Phiếu QC 2.
+- Biên bản quyết định.
+- Slide trình bày.
 
-Hoàn thành exit ticket và retro cá nhân.
+Hoàn thành exit ticket và phần tổng kết cá nhân.
