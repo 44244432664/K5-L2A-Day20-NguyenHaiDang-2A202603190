@@ -1,60 +1,47 @@
-> **Team decision needed:** The remote draft in [guideline_v0_remote_draft.md](guideline_v0_remote_draft.md) differs in classes, attributes, and tracking rules. This local draft matches the current CVAT label schema, but neither draft has been confirmed as the team standard. Reconcile them before annotation or CVAT setup.
+# Hướng dẫn gán nhãn v0
 
-# Guideline v0 (one page)
+> **Trạng thái bản nháp:** Nội dung dùng bộ nhãn CVAT hiện tại. Nhóm cần thống nhất các quy tắc trước khi bắt đầu gán nhãn.
 
-Scope: road elements only (Guideline Road v2.0). Vehicles, pedestrians and cyclists are **never** labeled;
-when they hide a road element, that element gets `occluded`. CVAT schema: `scripts/cvat/labels.json`.
+Phạm vi gán nhãn là các phần tử đường theo Guideline Road v2.0. Xe và người xuất hiện trong cảnh được xem là vật che khuất. Khi chúng che phần tử đường, đánh dấu phần tử đó bằng thuộc tính `occluded`. Cấu hình CVAT nằm tại [scripts/cvat/labels.json](../scripts/cvat/labels.json).
 
-## Core classes (4 from Road v2.0) and why
-| Class | Geometry | Required attributes | Reason |
+## Bốn lớp chính và lý do lựa chọn
+
+| Lớp | Hình học | Thuộc tính bắt buộc | Lý do |
 |---|---|---|---|
-| `traffic_light` | box | `color`: red / yellow / green / off / unknown — **mutable** | ≥ 2 clips must be signalized intersections; light color is the attribute most likely to flicker, so it tests our video rules. Pre-label YOLO-COCO finds lights but gives no color. |
-| `traffic_sign` | box | `sign_group`: prohibitory / warning / mandatory / informational / auxiliary / unknown | ≥ 2 clips must be sign-heavy; VN has old + new signs mixed. Pre-label YOLO-COCO only knows `stop sign`, so this measures what the model misses. |
-| `drivable` | polygon | — | ≥ 2 clips are alleys / faded / no-marking roads where `lane` gives nothing; drivable area is the only road-shape label there. |
-| `lane` | polyline | `line_type`: solid / dashed / double_solid / solid_dashed / unknown · `line_color`: white / yellow / unknown | ≥ 2 clips have clear markings; motorbikes covering lanes is the main VN ID-switch risk. Pre-label from YOLOP / UFLD. |
+| `traffic_light` — đèn giao thông | Hộp chữ nhật | `color` gồm `red` (đỏ), `yellow` (vàng), `green` (xanh), `off` (tắt), `unknown` (chưa xác định). Thuộc tính thay đổi theo thời gian. | Bộ dữ liệu cần ít nhất 2 clip giao lộ có đèn. Màu đèn giúp kiểm tra lỗi nhấp nháy thuộc tính. YOLO-COCO phát hiện đèn nhưng chưa xác định màu. |
+| `traffic_sign` — biển báo | Hộp chữ nhật | `sign_group` gồm `prohibitory` (cấm), `warning` (cảnh báo), `mandatory` (hiệu lệnh), `informational` (chỉ dẫn), `auxiliary` (biển phụ), `unknown` (chưa xác định). | Bộ dữ liệu cần ít nhất 2 clip nhiều biển báo. Cảnh Việt Nam có biển cũ và mới. YOLO-COCO chỉ có lớp biển STOP, giúp nhóm đo phần mô hình bỏ sót. |
+| `drivable` — vùng xe chạy được | Đa giác | Chưa thêm thuộc tính. | Dùng cho hẻm, đường vạch mờ hoặc thiếu vạch, nơi khó xác định hình dạng đường bằng lớp `lane`. |
+| `lane` — vạch làn | Đường gấp khúc (polyline) | `line_type` gồm `solid` (liền), `dashed` (đứt), `double_solid` (đôi liền), `solid_dashed` (liền–đứt), `unknown`. `line_color` gồm `white` (trắng), `yellow` (vàng), `unknown`. | Bộ dữ liệu cần ít nhất 2 clip vạch rõ. Xe máy che vạch là tình huống dễ gây đổi ID. Có thể dùng YOLOP hoặc UFLD để tạo nhãn ban đầu. |
 
-Not chosen in v0: `road_curb`, `crosswalk`, `stop_line`, `road_arrow`, `road_text` — fewer per clip, and
-`drivable` already covers most of the road edge. Revisit in v1 only through a CR form.
+Các lớp `road_curb`, `crosswalk`, `stop_line`, `road_arrow`, `road_text` nằm ngoài phạm vi v0 vì xuất hiện ít hơn trong từng clip và vùng `drivable` đã mô tả phần lớn ranh giới mặt đường. Việc bổ sung lớp ở v1 cần thông qua form đề xuất thay đổi (CR).
 
-**Drawing rules per class**
-- **Boxes** (`traffic_light`, `traffic_sign`): tight around the housing / sign face incl. its border; not the pole.
-  Only label objects facing our direction and ≥ 12 px on the shorter side. A light's countdown display is
-  **not** part of the light box. An auxiliary plate under a sign is its own box with `sign_group=auxiliary`.
-- **`lane`**: one polyline per painted line, points from the bottom of the image upward to where the line is
-  no longer distinguishable. A dashed line is **one** polyline across its gaps. A double line is one polyline
-  (`double_solid` / `solid_dashed`), drawn along its center.
-- **`drivable`**: one polygon for the paved surface a car could legally drive on, both directions, without
-  crossing a curb, barrier or median. Exclude sidewalks. Include the road under vehicles (do not cut holes).
-- `unknown` only when the value truly cannot be read (too small, blurred, back-lit); never as a shortcut.
+## Quy tắc vẽ từng lớp
 
-## Five key video rules
-1. **Stable ID:** one object = one track for the whole clip. Never reuse an ID for another object; never merge
-   two lines into one track.
-2. **Occlusion handling:** while a vehicle/person hides **≥ 20 %** of an object, set `occluded` on those frames
-   and keep the track. If the object is fully hidden for **≤ 5 frames (1 s)** and reappears where expected,
-   keep the old ID (mark the hidden frames `outside`). Hidden > 5 frames, or not sure it is the same object →
-   new track + one row in `edge_cases.csv`.
-3. **When a track ends:** at the first frame the object leaves the image, drops below 12 px, or passes the
-   no-label zones below — set `outside` there. Do not keep a shrinking box on an object that is gone.
-4. **When a new track starts:** at the first frame the object is visible and meets the minimum size — not
-   when it first becomes easy to read. Unreadable attributes start as `unknown` and are updated when readable.
-5. **Attributes over time:** only `traffic_light.color` may change inside a track, and only at the exact frame
-   the lamp really changes. Everything else is set once per track. Draw at keyframes and let CVAT interpolate;
-   fix only frames that drift (no redrawing every frame).
+- **Đèn và biển báo** — Vẽ hộp ôm sát vỏ đèn hoặc mặt biển, gồm viền và loại trừ cột đỡ. Chỉ gán đối tượng hướng về phía xe quan sát, có cạnh ngắn ít nhất **12 px**. Vẽ hộp đèn tách khỏi màn hình đếm ngược. Biển phụ bên dưới có hộp riêng, đặt `sign_group=auxiliary`.
+- **Vạch làn** — Mỗi vạch sơn có một polyline, đặt điểm từ phía dưới ảnh lên trên đến nơi còn phân biệt được vạch. Vạch đứt dùng một polyline nối qua các khoảng trống. Vạch đôi dùng một polyline theo đường giữa, với `double_solid` hoặc `solid_dashed`.
+- **Vùng xe chạy được** — Vẽ một đa giác cho bề mặt đường đã trải mà ô tô được phép đi, gồm cả hai chiều và bị giới hạn bởi bó vỉa, rào chắn hoặc dải phân cách. Loại trừ vỉa hè. Bao gồm mặt đường nằm dưới các xe, giữ đa giác liền vùng.
+- Chọn `unknown` khi thực sự chưa đọc được giá trị do đối tượng quá nhỏ, mờ hoặc ngược sáng. Kiểm tra hình ảnh trước khi chọn.
 
-## No-label zones
-Overlay text (time, speed, GPS), hood, windshield dirt:
-- **Dashcam overlay** (time, date, speed, GPS, logo): do not draw inside it. A `lane` / `drivable` running
-  under the overlay stops at the overlay edge (not `occluded`). GPS is blurred in any image leaving the team.
-- **Hood / dashboard:** everything below the hood line is excluded; `drivable` and `lane` end at the hood line.
-- **Windshield dirt, wipers, reflections, phone mount:** never label reflections. If dirt or a wiper hides an
-  object, treat it like occlusion (`occluded`, same rule 2).
-- Plates and faces are not labeled, only blurred for privacy.
+## Năm quy tắc quan trọng cho video
 
-## Open cases
-- Light with two lamps lit (e.g. red + green arrow) — which `color`? (v0: the round lamp; log the case)
-- Flashing yellow / blinking lamp captured "off" on some frames — `off` or keep `yellow`?
-- Faded lane line visible on some frames only — one track with gaps or separate tracks?
-- Alley with no curb: where does `drivable` end (parked motorbikes, shop fronts, dirt shoulder)?
-- Temporary / hand-made signs and banners — `traffic_sign` or not?
-- Old and new sign of the same meaning on one pole — two boxes or one?
+1. **Giữ ID ổn định.** Mỗi đối tượng thật có một track xuyên suốt clip. Mỗi ID chỉ thuộc về một đối tượng, mỗi vạch có track riêng.
+2. **Xử lý che khuất.** Khi xe hoặc người che ít nhất **20%** đối tượng, đặt `occluded` tại các frame bị che và giữ track. Nếu đối tượng bị che hoàn toàn trong tối đa **5 frame (1 giây)** rồi xuất hiện lại ở vị trí dự kiến, giữ ID cũ và đánh dấu `outside` ở các frame bị che hoàn toàn. Khi bị che quá 5 frame hoặc chưa chắc là cùng đối tượng, tạo track mới và ghi một dòng vào `edge_cases.csv`.
+3. **Kết thúc track.** Đặt `outside` tại frame đầu tiên đối tượng ra khỏi ảnh, giảm xuống dưới ngưỡng 12 px hoặc đi vào vùng không gán bên dưới. Kết thúc hình vẽ khi đối tượng biến mất.
+4. **Bắt đầu track.** Mở track ngay ở frame đầu tiên đối tượng xuất hiện và đạt kích thước tối thiểu, kể cả khi thuộc tính còn khó đọc. Thuộc tính chưa đọc được bắt đầu bằng `unknown` và được cập nhật khi đã xác định được.
+5. **Thuộc tính theo thời gian.** `traffic_light.color` được thay đổi trong cùng track tại đúng frame đèn thực sự đổi màu. Các thuộc tính còn lại có một giá trị cho toàn track. Vẽ ở frame mốc (keyframe), dùng CVAT nội suy và sửa các frame có hình học bị lệch.
+
+## Vùng không gán
+
+- **Chữ và biểu tượng in đè lên hình** — Giờ, ngày, tốc độ, GPS và logo. Dừng `lane` hoặc `drivable` tại mép vùng in đè, để thuộc tính `occluded` dành cho che khuất đối tượng. Che tọa độ GPS trong ảnh đưa ra ngoài nhóm.
+- **Nắp ca-pô và bảng táp-lô** — Loại trừ phần bên dưới đường biên nắp ca-pô. `drivable` và `lane` kết thúc ở đường biên này.
+- **Bẩn kính, cần gạt, phản chiếu và giá đỡ điện thoại** — Loại trừ hình phản chiếu. Khi vết bẩn hoặc cần gạt che đối tượng, áp dụng quy tắc che khuất số 2.
+- Biển số và mặt người nằm ngoài phạm vi nhãn của bài. Làm mờ các chi tiết này khi chia sẻ ảnh theo yêu cầu quyền riêng tư.
+
+## Các ca còn cần thống nhất
+
+- Đèn có hai tín hiệu cùng sáng, chẳng hạn đèn đỏ và mũi tên xanh. Tạm dùng màu của đèn tròn và ghi ca khó.
+- Đèn vàng nhấp nháy có frame trông như tắt. Cần chọn giữa `off` và giữ `yellow`.
+- Vạch mờ chỉ thấy ở một số frame. Cần quyết định giữ một track có khoảng gián đoạn hay tách track.
+- Hẻm thiếu bó vỉa. Cần xác định ranh giới `drivable` khi gặp xe máy đỗ, mặt tiền cửa hàng hoặc lề đất.
+- Biển tạm, biển làm thủ công và băng-rôn. Cần xác định trường hợp thuộc `traffic_sign`.
+- Biển cũ và biển mới cùng ý nghĩa trên một cột. Cần thống nhất số hộp cần vẽ.
