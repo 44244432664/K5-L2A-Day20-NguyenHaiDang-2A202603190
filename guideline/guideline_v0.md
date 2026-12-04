@@ -8,10 +8,10 @@ Phạm vi gán nhãn là các phần tử đường theo Guideline Road v2.0. Xe
 
 | Class | Geometry | Required Attributes | Reason |
 |---|---|---|---|
-| `traffic_light` | Bounding box | `color` gồm `red` (đỏ), `yellow` (vàng), `green` (xanh), `off` (tắt), `unknown` (chưa xác định). Thuộc tính thay đổi theo thời gian. | Bộ dữ liệu cần ít nhất 2 clip giao lộ có đèn. Màu đèn giúp kiểm tra lỗi nhấp nháy thuộc tính. YOLO-COCO phát hiện đèn nhưng chưa xác định màu. |
-| `traffic_sign` | Bounding box | `sign_group` gồm `prohibitory` (cấm), `warning` (cảnh báo), `mandatory` (hiệu lệnh), `informational` (chỉ dẫn), `auxiliary` (biển phụ), `unknown` (chưa xác định). | Bộ dữ liệu cần ít nhất 2 clip nhiều biển báo. Cảnh Việt Nam có biển cũ và mới. YOLO-COCO chỉ có lớp biển STOP, giúp nhóm đo phần mô hình bỏ sót. |
+| `traffic_light` | Bounding box | `color` gồm `red`, `yellow`, `green`, `off`, `unknown`. Thuộc tính thay đổi theo thời gian. | Bộ dữ liệu cần ít nhất 2 clip giao lộ có đèn. Màu đèn giúp kiểm tra lỗi nhấp nháy thuộc tính. YOLO-COCO phát hiện đèn nhưng chưa xác định màu. |
+| `traffic_sign` | Bounding box | `sign_group` gồm `prohibitory`, `warning`, `mandatory`, `informational`, `auxiliary`, `unknown`. | Bộ dữ liệu cần ít nhất 2 clip nhiều biển báo. Cảnh Việt Nam có biển cũ và mới. YOLO-COCO chỉ có lớp biển STOP, giúp nhóm đo phần mô hình bỏ sót. |
 | `drivable` | Polygon | Chưa thêm thuộc tính. | Dùng cho hẻm, đường vạch mờ hoặc thiếu vạch, nơi khó xác định hình dạng đường bằng lớp `lane`. |
-| `lane` | Polyline | `line_type` gồm `solid` (liền), `dashed` (đứt), `double_solid` (đôi liền), `solid_dashed` (liền–đứt), `unknown`. `line_color` gồm `white` (trắng), `yellow` (vàng), `unknown`. | Bộ dữ liệu cần ít nhất 2 clip vạch rõ. Xe máy che vạch là tình huống dễ gây đổi ID. Có thể dùng YOLOP hoặc UFLD để tạo nhãn ban đầu. |
+| `lane` | Polyline | `line_type` gồm `solid`, `dashed`, `double_solid`, `solid_dashed`, `unknown`. `line_color` gồm `white`, `yellow`, `unknown`. | Bộ dữ liệu cần ít nhất 2 clip vạch rõ. Xe máy che vạch là tình huống dễ gây đổi ID. Có thể dùng YOLOP hoặc UFLD để tạo nhãn ban đầu. |
 
 Các lớp `road_curb`, `crosswalk`, `stop_line`, `road_arrow`, `road_text` nằm ngoài phạm vi v0 vì xuất hiện ít hơn trong từng clip và vùng `drivable` đã mô tả phần lớn ranh giới mặt đường. Việc bổ sung lớp ở v1 cần thông qua form đề xuất thay đổi (CR).
 
