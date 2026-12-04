@@ -6,3 +6,7 @@ raw/*
 __pycache__/
 .venv/
 .DS_Store
+.env
+personal/src/task_map.csv
+personal/
+!personal/src/
