@@ -4,29 +4,33 @@ Tài liệu này hướng dẫn chi tiết quy trình thực hiện và các m�
 
 ## Thông tin nhóm
 
-- Tên nhóm: HaiDang
-- Thành viên: Nguyễn Hải Đăng, Đặng Quốc Thái, Cao Quang Linh, Nguyễn Tuấn Hưng, Đặng Minh Quân 
-- Data lead: Cao Quang Linh
-- Reviewer: Đặng Quốc Thái, Nguyễn Tuấn Hưng
-- Guideline owner: Đặng Minh Quân 
-- Trạng thái cuối: `Release / Hold / Rework`
+| Hạng mục            | Chi tiết                                                                          |
+| :------------------ | :-------------------------------------------------------------------------------- |
+| **Tên nhóm**        | HaiDang                                                                           |
+| **Thành viên**      | Nguyễn Hải Đăng, Đặng Quốc Thái, Cao Quang Linh, Nguyễn Tuấn Hưng, Đặng Minh Quân |
+| **Team lead**       | Nguyễn Hải Đăng _(kiêm annotator)_                                                |
+| **Data lead**       | Cao Quang Linh _(kiêm annotator)_                                                 |
+| **Annotators**      | Nguyễn Hải Đăng, Cao Quang Linh, Đặng Quốc Thái                                   |
+| **Reviewer**        | Nguyễn Tuấn Hưng                                                                  |
+| **Guideline owner** | Đặng Minh Quân                                                                    |
+| **Trạng thái cuối** | Chưa đánh giá — cập nhật thành `Release`, `Hold` hoặc `Rework` sau QC             |
 
 ## Thời gian buổi lab
 
-| Thời gian | Công việc |
-|---|---|
-| 09:30-09:40 | Kickoff, chia vai |
-| 09:40-10:05 | Thu thập, cắt và tạo task CVAT |
-| 10:05-10:20 | Viết guideline v0 |
-| 10:20-10:35 | Đánh giá pre-label |
-| 10:35-11:05 | Round 1: gán nhãn độc lập |
-| 11:05-11:20 | Đo đồng thuận v0 |
-| 11:20-11:30 | Nghỉ |
+| Thời gian   | Công việc                        |
+| ----------- | -------------------------------- |
+| 09:30-09:40 | Kickoff, chia vai                |
+| 09:40-10:05 | Thu thập, cắt và tạo task CVAT   |
+| 10:05-10:20 | Viết guideline v0                |
+| 10:20-10:35 | Đánh giá pre-label               |
+| 10:35-11:05 | Round 1: gán nhãn độc lập        |
+| 11:05-11:20 | Đo đồng thuận v0                 |
+| 11:20-11:30 | Nghỉ                             |
 | 11:30-11:50 | Xử lý edge case và sửa guideline |
-| 11:50-12:10 | Round 2, QC 2 và quyết định |
-| 12:10-12:20 | Chuẩn bị 5 slide |
-| 12:20-12:50 | Present |
-| 12:50-13:00 | Nộp bài và exit ticket |
+| 11:50-12:10 | Round 2, QC 2 và quyết định      |
+| 12:10-12:20 | Chuẩn bị 5 slide                 |
+| 12:20-12:50 | Present                          |
+| 12:50-13:00 | Nộp bài và exit ticket           |
 
 ## 1. Chuẩn bị trước buổi
 
@@ -169,13 +173,13 @@ Không sửa guideline bằng trao đổi miệng.
 
 Quy tắc quyết định:
 
-| Điều kiện | Quyết định |
-|---|---|
-| Có lỗi nặng | Rework |
-| Thiếu nguồn | Hold |
-| Lỗi chính vượt 5% | Rework |
-| Còn ca chờ coach duyệt | Hold |
-| Không có lỗi nặng hoặc chính vượt ngưỡng | Release |
+| Điều kiện                                | Quyết định |
+| ---------------------------------------- | ---------- |
+| Có lỗi nặng                              | Rework     |
+| Thiếu nguồn                              | Hold       |
+| Lỗi chính vượt 5%                        | Rework     |
+| Còn ca chờ coach duyệt                   | Hold       |
+| Không có lỗi nặng hoặc chính vượt ngưỡng | Release    |
 
 ## 9. Task 7 - Chuẩn bị present
 
