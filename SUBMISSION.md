@@ -4,11 +4,11 @@ Tài liệu này hướng dẫn chi tiết quy trình thực hiện và các m�
 
 ## Thông tin nhóm
 
-- Tên nhóm:
-- Thành viên:
-- Data lead:
-- Reviewer:
-- Guideline owner:
+- Tên nhóm: HaiDang
+- Thành viên: Nguyễn Hải Đăng, Đặng Quốc Thái, Cao Quang Linh, Nguyễn Tuấn Hưng, Đặng Minh Quân 
+- Data lead: Cao Quang Linh
+- Reviewer: Đặng Quốc Thái, Nguyễn Tuấn Hưng
+- Guideline owner: Đặng Minh Quân 
 - Trạng thái cuối: `Release / Hold / Rework`
 
 ## Thời gian buổi lab
