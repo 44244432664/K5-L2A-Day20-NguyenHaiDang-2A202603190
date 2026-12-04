@@ -5,6 +5,7 @@ Nguyễn Hải Đăng - 2A202603190. Ngày 04/12/2026. Chuẩn đối chiếu: *
 **Hướng xử lý đề xuất: REWORK.**
 
 **Phạm vi gửi coach:** chỉ gửi báo cáo này. Bộ tài liệu trong gói Drive gồm report, form, CSV, PDF và XML được lưu trên GitHub theo yêu cầu cập nhật của nhóm. Video, frame, ảnh review, bản sao lưu annotation và log kiểm tra giữ local; báo cáo gửi coach không đính kèm ảnh.
+
 ## Task 0 - Dữ liệu
 
 - 10 clip × 20 JPG = **200 frame**, toàn bộ rộng **1280 px**, tên/thứ tự đúng, **0 cặp trùng byte**. c09 giữ tỷ lệ 4:3 (1280×960), các clip khác 16:9 (1280×720).
@@ -48,16 +49,16 @@ Các số này là đối chiếu kỹ thuật giữa các export hiện có. Ch
 
 Ghi **8 ca** có clip/frame, hiện tượng trong nhãn hiện có và phân loại A-D đề xuất trong edge_cases.csv; data/edge_cases.csv là bản đồng bộ. Danh sách kết hợp phản hồi nhóm với các vị trí được công cụ hỗ trợ chỉ ra để người review đối chiếu; chưa phải biên bản bất đồng giữa các annotator độc lập.
 
-| Mã | Clip / frame / track | Hiện tượng ghi nhận trước điều chỉnh | Loại đề xuất | Hướng xử lý / CR |
-|---|---|---|---|---|
-| EC-01 | c02 / f11 / drivable 9 | Polygon bám quanh xe, bỏ phần đường dưới xe và bao xuống nắp ca-pô, phù hợp phản hồi “drivable chưa kín/chưa phủ hết vùng đường”. | A - nhãn chưa đúng quy tắc v0 | Vẽ vùng đường liền, khép kín theo ranh giới có bằng chứng; bao đường dưới xe, loại vỉa hè và ca-pô. CR-HaiDang-02. |
-| EC-02 | c04 / f01 / traffic_sign 0 | Hộp bao banner quảng cáo đỏ ở dải phân cách; biển tam giác cảnh báo bên phải lại chưa có hộp. Có cả nhãn thừa và nhãn thiếu trong cùng frame. | A - gán sai/bỏ sót | Xoá nhãn banner, bổ sung biển cảnh báo và nhóm biển đúng; kiểm lại các frame biển xuất hiện. CR-HaiDang-01. |
-| EC-03 | c06 / f01 / traffic_sign 0 | Bảng “GUTA CAFE” bị nhận thành biển giao thông dù là bảng thương mại. | A - sai đối tượng | Loại nhãn bảng quán; rà các bảng cửa hàng tương tự theo chức năng giao thông. CR-HaiDang-01. |
-| EC-04 | c02 / f11 / traffic_light 0-5, traffic_sign 8 | Các hộp đèn gộp cả màn hình countdown; track biển 8 bao bảng thương mại. Hai bản ann1/ann2 cùng giữ lỗi từ prelabel. | A - sai phạm vi/đối tượng | Giữ cụm đèn thật, chỉnh hộp loại countdown theo v0; loại biển thương mại. Không coi hai bản cùng sai là đồng thuận người. CR-HaiDang-01. |
-| EC-05 | c05 / f11 / drivable 0 | Polygon trong XML export co lại và giao chéo, không phủ đủ đường; khác hình mask preview từng frame. | A - sai hình học | Kiểm export trên cả 20 frame, ổn định thứ tự đỉnh và bổ sung keyframe khi cần. Chưa coi preview đẹp là nhãn cuối đạt. CR-HaiDang-03. |
-| EC-06 | c07 / f11 / traffic_light 4 | Biển cấm có hình ô tô bị gán lớp traffic_light; cả hai bản overlap có cùng lỗi. | A - sai lớp | Sửa thành traffic_sign, kiểm sign_group=prohibitory và vòng đời track. CR-HaiDang-01. |
-| EC-07 | c09 / f20 / lane 2, drivable 1 | Mưa và xe che vạch khiến lane chỉ còn đoạn ngắn, khó xác định phần nối; polygon drivable cũng biến dạng. | C - cảnh khó/che khuất | Không suy đoán đoạn vạch thiếu hoặc kết luận ID switch từ một frame; kiểm chuỗi, dùng unknown khi chưa đọc được và vẽ lại drivable theo bằng chứng. CR-HaiDang-02. |
-| EC-08 | c05 / f01-f20 | Camera nhìn nghiêng về cửa hàng, chưa đáp ứng rõ yêu cầu nhìn trước, dù vẫn thấy mặt đường. | D - điều kiện dữ liệu | Nhờ coach xác nhận chấp nhận hay loại clip; không tự đánh dấu đạt góc máy/an toàn và không thu thêm clip sau checkpoint. CR-HaiDang-03. |
+| Mã    | Clip / frame / track                          | Hiện tượng ghi nhận trước điều chỉnh                                                                                                          | Loại đề xuất                  | Hướng xử lý / CR                                                                                                                                                   |
+| ----- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| EC-01 | c02 / f11 / drivable 9                        | Polygon bám quanh xe, bỏ phần đường dưới xe và bao xuống nắp ca-pô, phù hợp phản hồi “drivable chưa kín/chưa phủ hết vùng đường”.             | A - nhãn chưa đúng quy tắc v0 | Vẽ vùng đường liền, khép kín theo ranh giới có bằng chứng; bao đường dưới xe, loại vỉa hè và ca-pô. CR-HaiDang-02.                                                 |
+| EC-02 | c04 / f01 / traffic_sign 0                    | Hộp bao banner quảng cáo đỏ ở dải phân cách; biển tam giác cảnh báo bên phải lại chưa có hộp. Có cả nhãn thừa và nhãn thiếu trong cùng frame. | A - gán sai/bỏ sót            | Xoá nhãn banner, bổ sung biển cảnh báo và nhóm biển đúng; kiểm lại các frame biển xuất hiện. CR-HaiDang-01.                                                        |
+| EC-03 | c06 / f01 / traffic_sign 0                    | Bảng “GUTA CAFE” bị nhận thành biển giao thông dù là bảng thương mại.                                                                         | A - sai đối tượng             | Loại nhãn bảng quán; rà các bảng cửa hàng tương tự theo chức năng giao thông. CR-HaiDang-01.                                                                       |
+| EC-04 | c02 / f11 / traffic_light 0-5, traffic_sign 8 | Các hộp đèn gộp cả màn hình countdown; track biển 8 bao bảng thương mại. Hai bản ann1/ann2 cùng giữ lỗi từ prelabel.                          | A - sai phạm vi/đối tượng     | Giữ cụm đèn thật, chỉnh hộp loại countdown theo v0; loại biển thương mại. Không coi hai bản cùng sai là đồng thuận người. CR-HaiDang-01.                           |
+| EC-05 | c05 / f11 / drivable 0                        | Polygon trong XML export co lại và giao chéo, không phủ đủ đường; khác hình mask preview từng frame.                                          | A - sai hình học              | Kiểm export trên cả 20 frame, ổn định thứ tự đỉnh và bổ sung keyframe khi cần. Chưa coi preview đẹp là nhãn cuối đạt. CR-HaiDang-03.                               |
+| EC-06 | c07 / f11 / traffic_light 4                   | Biển cấm có hình ô tô bị gán lớp traffic_light; cả hai bản overlap có cùng lỗi.                                                               | A - sai lớp                   | Sửa thành traffic_sign, kiểm sign_group=prohibitory và vòng đời track. CR-HaiDang-01.                                                                              |
+| EC-07 | c09 / f20 / lane 2, drivable 1                | Mưa và xe che vạch khiến lane chỉ còn đoạn ngắn, khó xác định phần nối; polygon drivable cũng biến dạng.                                      | C - cảnh khó/che khuất        | Không suy đoán đoạn vạch thiếu hoặc kết luận ID switch từ một frame; kiểm chuỗi, dùng unknown khi chưa đọc được và vẽ lại drivable theo bằng chứng. CR-HaiDang-02. |
+| EC-08 | c05 / f01-f20                                 | Camera nhìn nghiêng về cửa hàng, chưa đáp ứng rõ yêu cầu nhìn trước, dù vẫn thấy mặt đường.                                                   | D - điều kiện dữ liệu         | Nhờ coach xác nhận chấp nhận hay loại clip; không tự đánh dấu đạt góc máy/an toàn và không thu thêm clip sau checkpoint. CR-HaiDang-03.                            |
 
 Bảng trên lưu các ca trước đợt sửa. EC-01, EC-03 và phần hình học của EC-05 đã được xử lý theo hai tiêu chí; EC-02/04/07 mới xử lý phần biển sai hoặc drivable, các phần khác còn cần kiểm. EC-06 và EC-08 chưa thuộc phạm vi sửa này. Người review đối chiếu bản trước/sau trước khi chốt. Số frame tính từ 1. Loại A chỉ mô tả lỗi nhãn, không quy lỗi cho một thành viên cụ thể khi chưa có lịch sử gán độc lập. Báo cáo nộp không đính kèm ảnh theo yêu cầu của coach.
 
@@ -78,7 +79,7 @@ Ba form được trình bày đầy đủ dưới đây để coach đọc ngay 
 
 #### Form 2 - CR-HaiDang-02: Độ kín và độ phủ vùng drivable
 
-- **Nhóm / người đề xuất:** HaiDang / Nguyễn Hải Đăng.
+- **Nhóm / người đề xuất:** HaiDang / Nguyễn Tuấn Hưng.
 - **Bằng chứng cần đối chiếu:** c02 f11, drivable track 9 bỏ đường dưới xe và bao nắp ca-pô; c05 f11, track 0 và c09 f20, track 1 có polygon biến dạng, không phủ đủ vùng đường. Liên quan EC-01, EC-05 và phần drivable của EC-07.
 - **Quy tắc hiện tại:** v0 dùng polygon kín cho drivable, gồm phần đường dưới xe, giới hạn bởi bó vỉa/rào/dải phân cách; loại vỉa hè và nắp ca-pô.
 - **Vấn đề:** phản hồi của nhóm là “drivable chưa kín/chưa phủ hết vùng đường”. Các polygon bám silhouette xe hoặc co/giao chéo có thể bỏ mất phần mặt đường cần gán.
@@ -89,7 +90,7 @@ Ba form được trình bày đầy đủ dưới đây để coach đọc ngay 
 
 #### Form 3 - CR-HaiDang-03: Kiểm polygon sau nội suy và import
 
-- **Nhóm / người đề xuất:** HaiDang / Nguyễn Hải Đăng.
+- **Nhóm / người đề xuất:** HaiDang / Đặng Minh Quân.
 - **Bằng chứng cần đối chiếu:** c05 f11, drivable track 0; c07 f11, track 2; c09 f20, track 1. Các vị trí cần kiểm có polygon co/giao chéo trong XML export, khác hình mask preview. Liên quan EC-05 và kiểm tra hình học ở EC-07.
 - **Quy tắc hiện tại:** v0 yêu cầu dùng keyframe/nội suy ổn định và sửa frame lệch; chưa quy định rõ bước đối chiếu preview với XML đã import.
 - **Vấn đề:** pipeline xuất keyframe thưa mỗi 4 frame trong khi contour có thể đổi số/thứ tự đỉnh. Đây là giả thuyết nguyên nhân gây biến dạng, cần kiểm chứng; preview mask từng frame không đủ xác nhận nhãn cuối đúng.
@@ -104,16 +105,16 @@ Phiếu rà soát **trước đợt điều chỉnh XML** gồm **60 nhãn-frame
 
 **Trạng thái xác nhận:** chưa có biên bản xác nhận người review đã kiểm toàn bộ 60 nhãn. Bảng dưới là tổng hợp sơ bộ của bản trước sửa, cần đối chiếu lại với XML hiện tại và xác nhận từng mục; chưa dùng để tuyên bố QC thủ công đã hoàn tất. Sau khi kiểm hình ảnh và các frame liên quan, người review chốt mã/mức lỗi, tính lại tỷ lệ rồi quyết định xử lý.
 
-| Tổng hợp sơ bộ cần người review xác nhận | Số |
-|---|---:|
-| Nhãn-frame trong phiếu | 60 |
-| Mục được gợi ý mức nặng | 13 |
-| Mục được gợi ý mức chính | 44 |
-| Tỷ lệ mục gợi ý mức chính | 73.33% |
-| Mục được gợi ý mức nhẹ | 0 |
-| Mục chưa có cờ lỗi rõ | 3 |
+| Tổng hợp sơ bộ cần người review xác nhận |     Số |
+| ---------------------------------------- | -----: |
+| Nhãn-frame trong phiếu                   |     60 |
+| Mục được gợi ý mức nặng                  |     13 |
+| Mục được gợi ý mức chính                 |     44 |
+| Tỷ lệ mục gợi ý mức chính                | 73.33% |
+| Mục được gợi ý mức nhẹ                   |      0 |
+| Mục chưa có cờ lỗi rõ                    |      3 |
 
-Các số 13/44/73.33% mô tả phiếu trước sửa, không phải tỷ lệ lỗi của bản XML đã điều chỉnh. Cần QC lại để chốt số sau sửa. Không suy rộng 73.33% thành tỷ lệ toàn bộ 200 frame: mẫu ưu tiên hình học/ca khó và nhiều frame thuộc cùng track. Khi xác nhận, mỗi nhãn chỉ tính một lần theo mức cao nhất. Bảng QC1 Day 11 mà HTML giữ lại được dùng làm tham chiếu: vạch vẽ nhầm vật khác là QC1-03 mức nặng; phạm vi lane QC1-04, vùng lái QC1-07, đèn QC1-08, nhóm biển QC1-09, biển thừa/thiếu QC1-10. REVIEW-* chỉ là cột review_category mô tả. Chưa có toàn bộ định nghĩa QC2-13...20.
+Các số 13/44/73.33% mô tả phiếu trước sửa, không phải tỷ lệ lỗi của bản XML đã điều chỉnh. Cần QC lại để chốt số sau sửa. Không suy rộng 73.33% thành tỷ lệ toàn bộ 200 frame: mẫu ưu tiên hình học/ca khó và nhiều frame thuộc cùng track. Khi xác nhận, mỗi nhãn chỉ tính một lần theo mức cao nhất. Bảng QC1 Day 11 mà HTML giữ lại được dùng làm tham chiếu: vạch vẽ nhầm vật khác là QC1-03 mức nặng; phạm vi lane QC1-04, vùng lái QC1-07, đèn QC1-08, nhóm biển QC1-09, biển thừa/thiếu QC1-10. REVIEW-\* chỉ là cột review_category mô tả. Chưa có toàn bộ định nghĩa QC2-13...20.
 
 QCD-25: đã xác minh metadata CC 10/10, còn xác nhận điều kiện góc máy/an toàn. QCD-26: ảnh nguồn, ảnh review và các crop minh chứng giữ local; báo cáo nộp không đính kèm ảnh. QCD-27: đủ count/width/name/order, 0 trùng byte; đối chiếu chuỗi 5 fps của raw khớp 10/10.
 

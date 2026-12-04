@@ -4,16 +4,7 @@ Tài liệu này hướng dẫn chi tiết quy trình thực hiện và các m�
 
 ## Thông tin nhóm
 
-| Hạng mục            | Chi tiết                                                                          |
-| :------------------ | :-------------------------------------------------------------------------------- |
-| **Tên nhóm**        | HaiDang                                                                           |
-| **Thành viên**      | Nguyễn Hải Đăng, Đặng Quốc Thái, Cao Quang Linh, Nguyễn Tuấn Hưng, Đặng Minh Quân |
-| **Team lead**       | Nguyễn Hải Đăng _(kiêm annotator)_                                                |
-| **Data lead**       | Cao Quang Linh _(kiêm annotator)_                                                 |
-| **Annotators**      | Nguyễn Hải Đăng, Cao Quang Linh, Đặng Quốc Thái                                   |
-| **Reviewer**        | Nguyễn Tuấn Hưng                                                                  |
-| **Guideline owner** | Đặng Minh Quân                                                                    |
-| **Trạng thái cuối** | Chưa đánh giá — cập nhật thành `Release`, `Hold` hoặc `Rework` sau QC             |
+Xem [TEAM.md](TEAM.md) để biết tên nhóm, thành viên và phân công vai trò.
 
 ## Thời gian buổi lab
 
