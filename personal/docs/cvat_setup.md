@@ -74,3 +74,24 @@ choices and the assignment file is intentionally empty. No live CVAT project or
 task has been created or tested: localhost did not respond in this environment.
 Once the inputs are agreed and a server is reachable, check a test project's first
 and last frames, labels, task/job assignees, rerun behavior, and label additions.
+
+## Current local instance (2026-12-04)
+
+- CVAT 2.84.0 in Docker (`C:\Users\PC\cvat`, `docker compose up -d`), <http://localhost:8080>.
+- Script account `admin` (password only in the ignored `.env`); all tasks assigned to `Luma`.
+- Project `teamA_road_day20` (id 5), 14 tasks (ids 26–39); overlap clips c02, c07
+  (`sources.csv`); run with `--allow-shared-user` while ann1/ann2 share one account.
+
+## SAM2.1 pre-label
+
+```powershell
+# one-time: separate GPU venv
+python -m venv personal\.venv-prelabel
+personal\.venv-prelabel\Scripts\python.exe -m pip install -r personal\src\requirements-prelabel.txt --extra-index-url https://download.pytorch.org/whl/cu128
+# writes personal\prelabel\teamA_cNN_prelabel.xml (+ preview\*.jpg, summary.json); ~6 min for 10 clips on an RTX 3060
+personal\.venv-prelabel\Scripts\python.exe personal\src\sam2_prelabel.py
+# imports into every annN task; skips tasks that already have annotations (--force replaces)
+.venv\Scripts\python.exe personal\src\cvat_import_prelabel.py
+```
+
+Pipeline and known weak spots: see `reports/prelabel_report.md`.

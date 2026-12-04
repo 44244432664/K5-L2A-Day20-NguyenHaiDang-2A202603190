@@ -34,7 +34,7 @@ def local_host(host):
         return False
 
 
-def validate(root, labels, assignments):
+def validate(root, labels, assignments, shared_user=False):
     errors, sources, seen_hashes = [], {}, {}
     for row in rows(root / "sources.csv"):
         clip = row.get("clip_id", "").strip()
@@ -92,9 +92,10 @@ def validate(root, labels, assignments):
     for c, group in by_clip.items():
         anns = [a for a, _ in group]
         users = [u for a, u in group if a != "gold"]
-        if len(set(anns)) != len(anns) or len(set(users)) != len(users):
+        if len(set(anns)) != len(anns) or (not shared_user and len(set(users)) != len(users)):
             errors.append(f"{c}: duplicate annotator or CVAT user")
         if c in overlap:
+            # --allow-shared-user: ann1/ann2 may point at one account until teammates are reassigned in CVAT.
             if len(users) < 2 or anns.count("gold") != 1:
                 errors.append(f"{c}: overlap needs at least two distinct annotators and one gold")
         elif len(group) != 1 or "gold" in anns:
@@ -155,6 +156,8 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--update-labels", action="store_true")
     parser.add_argument("--frames-blurred", action="store_true")
+    parser.add_argument("--allow-shared-user", action="store_true",
+                        help="allow one CVAT user on several annotator tasks of an overlap clip")
     args = parser.parse_args()
     root = args.repo_root.resolve()
     load_dotenv(root / ".env")
@@ -169,7 +172,7 @@ def main():
         if not isinstance(labels, list) or any(not isinstance(label, dict) for label in labels):
             raise ValueError("labels.json must be a list of label objects")
         assignments = [{k: (v.strip() if isinstance(v, str) else v) for k, v in row.items()} for row in assignments]
-        errors, sources, overlap = validate(root, labels, assignments)
+        errors, sources, overlap = validate(root, labels, assignments, args.allow_shared_user)
     except (OSError, ValueError, TypeError, KeyError) as exc:
         print(f"Input error: {exc}", file=sys.stderr)
         return 1
@@ -233,7 +236,10 @@ def main():
                     raise RuntimeError(f"task {task.id}: expected 20 frames and one job; inspect before retry")
                 if status == "created":
                     task.update({"assignee_id": users[user]})
-                    jobs[0].update({"assignee_id": users[user]})
+                    jobs[0].update({"assignee": users[user]})  # job PATCH field is "assignee", not "assignee_id"
+                elif getattr(task.assignee, "id", None) == users[user] and jobs[0].assignee is None:
+                    jobs[0].update({"assignee": users[user]})  # repair a task whose job assignment failed earlier
+                    status = "repaired"
                 elif getattr(task.assignee, "id", None) != users[user] or getattr(jobs[0].assignee, "id", None) != users[user]:
                     raise RuntimeError(f"task {task.id}: existing assignee differs; inspect manually")
                 job_id = jobs[0].id

@@ -1,1 +1,15 @@
 clip_id,annotator,cvat_user
+c01,ann1,Luma
+c02,ann1,Luma
+c02,ann2,Luma
+c02,gold,Luma
+c03,ann1,Luma
+c04,ann1,Luma
+c05,ann1,Luma
+c06,ann1,Luma
+c07,ann1,Luma
+c07,ann2,Luma
+c07,gold,Luma
+c08,ann1,Luma
+c09,ann1,Luma
+c10,ann1,Luma
