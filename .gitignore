@@ -10,7 +10,7 @@ __pycache__/
 personal/src/task_map.csv
 personal/
 
-# Coach requests the report only. Preserve working data locally, outside Git.
+# Keep working data local; selected Drive deliverables are allowed below.
 /frames/
 /data/
 /cvat_export/
@@ -49,7 +49,7 @@ personal/
 /review/
 /reviews/
 
-# Publication scope: reports and CR forms; tooling/audit artifacts stay local.
+# Tooling and audit artifacts stay local.
 /scripts/
 /prelabel/
 /raw/
@@ -62,3 +62,35 @@ personal/
 /reports/data_qc.md
 /reports/exit_ticket.md
 /reports/retro.md
+
+# Drive submission files approved for GitHub; all image/video files stay local.
+!/sources.csv
+!/edge_cases.csv
+!/reports/qc2_sheet.csv
+!/reports/exit_ticket.md
+!/reports/retro.md
+!/guideline/guideline_v0.pdf
+!/guideline/guideline_v1.pdf
+!/presentation/
+/presentation/*
+!/presentation/present.pdf
+!/cvat_export/
+/cvat_export/*
+!/cvat_export/individual/
+/cvat_export/individual/*
+!/cvat_export/individual/teamA_c01_ann1.xml
+!/cvat_export/individual/teamA_c03_ann1.xml
+!/cvat_export/individual/teamA_c04_ann1.xml
+!/cvat_export/individual/teamA_c05_ann1.xml
+!/cvat_export/individual/teamA_c06_ann1.xml
+!/cvat_export/individual/teamA_c08_ann1.xml
+!/cvat_export/individual/teamA_c09_ann1.xml
+!/cvat_export/individual/teamA_c10_ann1.xml
+!/cvat_export/overlap/
+/cvat_export/overlap/*
+!/cvat_export/overlap/teamA_c02_ann1.xml
+!/cvat_export/overlap/teamA_c02_ann2.xml
+!/cvat_export/overlap/teamA_c02_gold.xml
+!/cvat_export/overlap/teamA_c07_ann1.xml
+!/cvat_export/overlap/teamA_c07_ann2.xml
+!/cvat_export/overlap/teamA_c07_gold.xml

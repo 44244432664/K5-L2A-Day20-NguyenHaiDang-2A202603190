@@ -1,10 +1,10 @@
 # Báo cáo Lab Ngày 20 - HaiDang
 
-Nguyễn Hải Đăng - 2A202603190. Ngày 04/12/2026. Chuẩn đối chiếu: **personal/Lab_Day_20.html**, các mục 3, 6, 7, 8 và 10. **AI hỗ trợ tạo prelabel, xây dựng script kiểm dữ liệu, tính chỉ số, gợi ý vị trí cần rà soát và biên soạn báo cáo.** Người review chịu trách nhiệm kiểm hình ảnh, xác nhận mã/mức lỗi, sửa nhãn và chốt kết quả QC; coach quyết định phê duyệt các CR.
+Nguyễn Hải Đăng - 2A202603190. Ngày 04/12/2026. Chuẩn đối chiếu: **personal/Lab_Day_20.html**, các mục 3, 6, 7, 8 và 10. Người review chịu trách nhiệm kiểm hình ảnh, xác nhận mã/mức lỗi, sửa nhãn và chốt kết quả QC; coach quyết định phê duyệt các CR.
 
-**Hướng xử lý đề xuất: REWORK; chờ người review xác nhận kết quả QC.**
+**Hướng xử lý đề xuất: REWORK.**
 
-**Phạm vi nộp theo yêu cầu cập nhật của coach:** chỉ gửi báo cáo này. Video, frame, ảnh review, annotation gốc/bản sửa và dữ liệu kiểm tra được giữ local để truy vết, không đính kèm hoặc commit lên Git.
+**Phạm vi gửi coach:** chỉ gửi báo cáo này. Bộ tài liệu trong gói Drive gồm report, form, CSV, PDF và XML được lưu trên GitHub theo yêu cầu cập nhật của nhóm. Video, frame, ảnh review, bản sao lưu annotation và log kiểm tra giữ local; báo cáo gửi coach không đính kèm ảnh.
 ## Task 0 - Dữ liệu
 
 - 10 clip × 20 JPG = **200 frame**, toàn bộ rộng **1280 px**, tên/thứ tự đúng, **0 cặp trùng byte**. c09 giữ tỷ lệ 4:3 (1280×960), các clip khác 16:9 (1280×720).
@@ -25,23 +25,30 @@ Phản hồi của nhóm là **“drivable chưa kín/chưa phủ hết vùng đ
 
 ## Task 2 - Prelabel
 
-Model: Grounding DINO + SAM2.1, pipeline riêng. **60 track prelabel** gồm 19 traffic_sign, 17 lane, 10 drivable, 14 traffic_light. Hiện ann1 export có 59 track vì c03 không còn lane giả trên nắp ca-pô.
+Model: Grounding DINO + SAM2.1, pipeline riêng. **60 track prelabel** gồm 19 traffic_sign, 17 lane, 10 drivable, 14 traffic_light. Trước đợt sửa theo phản hồi, ann1 export có 59 track vì c03 không còn lane giả trên nắp ca-pô. Bản XML trong gói hiện còn 51 track ann1 sau khi loại 8 track traffic_sign sai; số track model ban đầu vẫn là 60.
 
-Đề xuất xử lý 10 track đầu c02 để người review xác nhận: **0 accept, 9 edit, 1 delete**, tương ứng **0%, 90%, 10%**. Đây là danh sách cần rà soát, chưa phải thao tác sửa đã áp dụng hoặc kết quả QC đã chốt. Có ba vị trí cần kiểm về thiếu nhãn/lớp đúng ở c03 f11, c04 f01 và c07 f11. Chi tiết trong prelabel_report.md và prelabel_review.csv.
+Đề xuất xử lý 10 track đầu c02 để xác nhận: **0 accept, 9 edit, 1 delete**, tương ứng **0%, 90%, 10%**. Đây là danh sách cần rà soát, chưa phải thao tác sửa đã áp dụng hoặc kết quả QC đã chốt. Có ba vị trí cần kiểm về thiếu nhãn/lớp đúng ở c03 f11, c04 f01 và c07 f11. Chi tiết trong prelabel_report.md và prelabel_review.csv.
 
 ## Task 3-4 - Export và đồng thuận
 
-Export **14 XML CVAT for video 1.1**: 8 clip riêng, 4 bản annotator của 2 overlap, 2 task gold rỗng. Snapshot có JSON, ZIP không kèm ảnh, XML và hash. Các file gold rỗng được giữ để thể hiện đúng trạng thái nguồn, không phải team-gold hoàn chỉnh.
+Gói có **14 XML CVAT for video 1.1**: 8 clip riêng, 4 bản annotator của 2 overlap, 2 task gold rỗng. Các bản annotator đã được điều chỉnh local theo hai phản hồi về drivable và biển thương mại; bản gốc CVAT được lưu riêng, chưa ghi đè annotation trên server. Snapshot có JSON, ZIP không kèm ảnh, XML và hash. Các file gold rỗng được giữ để thể hiện đúng trạng thái nguồn, không phải team-gold hoàn chỉnh.
 
-Hai cặp overlap ann1/ann2 giống nhau hoàn toàn. Concordance tính trên 10 frame/clip cho F1 **1.000 ở mọi lớp có mặt**, polyline c07 **0.00 px**, kappa màu đèn c02 **1.000**, tương ứng ID switch **0**. Các thuộc tính có biên hằng trả kappa **N/A**, không trả 1. Quét 20 frame có **0/162** cửa sổ A-B-A ở c02 và **0/83** ở c07 cho mỗi bản.
+Hai cặp overlap ann1/ann2 giống nhau hoàn toàn. Concordance tính trên 10 frame/clip cho F1 **1.000 ở mọi lớp có mặt**, polyline c07 **0.00 px**, kappa màu đèn c02 **1.000**, tương ứng ID switch **0**. Các thuộc tính có biên hằng trả kappa **N/A**, không trả 1. Quét 20 frame có **0/144** cửa sổ A-B-A ở c02 và **0/77** ở c07 cho mỗi bản.
 
 Các số này là đối chiếu kỹ thuật giữa các export hiện có. Chưa có dữ liệu hai round gán nhãn độc lập để báo cáo IAA v0/v1 hoặc mức cải thiện. Phương pháp và lệnh chạy trong iaa_report.md.
+
+### XML đã điều chỉnh theo hai phản hồi
+
+- **Drivable:** chỉnh 10 track duy nhất trên 200 frame, giữ vùng đường liền và khép kín, bao phần đường dưới xe, loại nắp ca-pô/vỉa hè theo ranh giới nhìn được. Mỗi frame có hình học tường minh và thứ tự đỉnh nhất quán để tránh co/giao chéo khi nội suy. Hai bản overlap được cập nhật tương ứng, tổng cộng 240 hình polygon trong 12 file annotator.
+- **Traffic_sign:** loại 8 track sai trong bộ ann1: c02 id 8 (TÂM QUÁN), c03 id 0 (billboard), c04 id 0 (banner quảng cáo), c06 id 0 (GUTA CAFE), c07 id 0/1 (bảng thương mại), c08 id 2 (countdown gán nhầm thành biển), c10 id 0 (billboard). Tính thêm bản overlap có 11 bản sao track bị loại.
+- **Kiểm tra file:** các polygon có diện tích khác 0, tọa độ trong ảnh, không tự giao và đủ 20 frame; đã xem ảnh chồng nhãn theo chuỗi 20 frame của từng clip. Các lớp/track khác được giữ nguyên trong đợt sửa này.
+- **Giới hạn:** đợt sửa xử lý đúng hai phản hồi đã nêu, không thay thế việc kiểm lại toàn bộ lớp nhãn. Các lỗi lane, hộp đèn/countdown và nhóm biển còn lại cần đối chiếu tiếp. Chưa có nhãn chuẩn người QC để đo độ giống định lượng; hai gold vẫn rỗng và chưa được coi là team-gold.
 
 ## Task 5 - Edge case và CR
 
 Ghi **8 ca** có clip/frame, hiện tượng trong nhãn hiện có và phân loại A-D đề xuất trong edge_cases.csv; data/edge_cases.csv là bản đồng bộ. Danh sách kết hợp phản hồi nhóm với các vị trí được công cụ hỗ trợ chỉ ra để người review đối chiếu; chưa phải biên bản bất đồng giữa các annotator độc lập.
 
-| Mã | Clip / frame / track | Hiện tượng cần đối chiếu | Loại đề xuất | Hướng xử lý / CR |
+| Mã | Clip / frame / track | Hiện tượng ghi nhận trước điều chỉnh | Loại đề xuất | Hướng xử lý / CR |
 |---|---|---|---|---|
 | EC-01 | c02 / f11 / drivable 9 | Polygon bám quanh xe, bỏ phần đường dưới xe và bao xuống nắp ca-pô, phù hợp phản hồi “drivable chưa kín/chưa phủ hết vùng đường”. | A - nhãn chưa đúng quy tắc v0 | Vẽ vùng đường liền, khép kín theo ranh giới có bằng chứng; bao đường dưới xe, loại vỉa hè và ca-pô. CR-HaiDang-02. |
 | EC-02 | c04 / f01 / traffic_sign 0 | Hộp bao banner quảng cáo đỏ ở dải phân cách; biển tam giác cảnh báo bên phải lại chưa có hộp. Có cả nhãn thừa và nhãn thiếu trong cùng frame. | A - gán sai/bỏ sót | Xoá nhãn banner, bổ sung biển cảnh báo và nhóm biển đúng; kiểm lại các frame biển xuất hiện. CR-HaiDang-01. |
@@ -52,7 +59,7 @@ Ghi **8 ca** có clip/frame, hiện tượng trong nhãn hiện có và phân lo
 | EC-07 | c09 / f20 / lane 2, drivable 1 | Mưa và xe che vạch khiến lane chỉ còn đoạn ngắn, khó xác định phần nối; polygon drivable cũng biến dạng. | C - cảnh khó/che khuất | Không suy đoán đoạn vạch thiếu hoặc kết luận ID switch từ một frame; kiểm chuỗi, dùng unknown khi chưa đọc được và vẽ lại drivable theo bằng chứng. CR-HaiDang-02. |
 | EC-08 | c05 / f01-f20 | Camera nhìn nghiêng về cửa hàng, chưa đáp ứng rõ yêu cầu nhìn trước, dù vẫn thấy mặt đường. | D - điều kiện dữ liệu | Nhờ coach xác nhận chấp nhận hay loại clip; không tự đánh dấu đạt góc máy/an toàn và không thu thêm clip sau checkpoint. CR-HaiDang-03. |
 
-Người review đối chiếu các vị trí trên với ảnh nguồn và XML export lưu local, xác nhận hoặc điều chỉnh phân loại trước khi chốt. Số frame tính từ 1. Loại A chỉ mô tả lỗi nhãn, không quy lỗi cho một thành viên cụ thể khi chưa có lịch sử gán độc lập. Báo cáo nộp không đính kèm ảnh theo yêu cầu của coach.
+Bảng trên lưu các ca trước đợt sửa. EC-01, EC-03 và phần hình học của EC-05 đã được xử lý theo hai tiêu chí; EC-02/04/07 mới xử lý phần biển sai hoặc drivable, các phần khác còn cần kiểm. EC-06 và EC-08 chưa thuộc phạm vi sửa này. Người review đối chiếu bản trước/sau trước khi chốt. Số frame tính từ 1. Loại A chỉ mô tả lỗi nhãn, không quy lỗi cho một thành viên cụ thể khi chưa có lịch sử gán độc lập. Báo cáo nộp không đính kèm ảnh theo yêu cầu của coach.
 
 ### Ba form đề xuất lưu local
 
@@ -93,9 +100,9 @@ Ba form được trình bày đầy đủ dưới đây để coach đọc ngay 
 
 ## Task 6 - QC và quyết định
 
-Phiếu chuẩn bị cho QC có chủ đích gồm **60 nhãn-frame duy nhất**, **31 track**, cả **8 clip riêng**, tại frame 1/11/20. Mỗi hàng có clip, frame, lớp, track ID, mã lỗi đề xuất, mức, ghi chú và export nguồn để người review đối chiếu.
+Phiếu rà soát **trước đợt điều chỉnh XML** gồm **60 nhãn-frame duy nhất**, **31 track**, cả **8 clip riêng**, tại frame 1/11/20. Mỗi hàng có clip, frame, lớp, track ID, mã lỗi đề xuất, mức, ghi chú và export nguồn để người review đối chiếu.
 
-**Trạng thái xác nhận:** chưa có biên bản xác nhận người review đã kiểm toàn bộ 60 nhãn. Bảng dưới là tổng hợp sơ bộ từ phiếu hỗ trợ rà soát, cần người review xác nhận hoặc điều chỉnh từng mục; chưa dùng để tuyên bố QC thủ công đã hoàn tất. Sau khi kiểm hình ảnh và các frame liên quan, người review chốt mã/mức lỗi, tính lại tỷ lệ rồi quyết định xử lý.
+**Trạng thái xác nhận:** chưa có biên bản xác nhận người review đã kiểm toàn bộ 60 nhãn. Bảng dưới là tổng hợp sơ bộ của bản trước sửa, cần đối chiếu lại với XML hiện tại và xác nhận từng mục; chưa dùng để tuyên bố QC thủ công đã hoàn tất. Sau khi kiểm hình ảnh và các frame liên quan, người review chốt mã/mức lỗi, tính lại tỷ lệ rồi quyết định xử lý.
 
 | Tổng hợp sơ bộ cần người review xác nhận | Số |
 |---|---:|
@@ -106,7 +113,7 @@ Phiếu chuẩn bị cho QC có chủ đích gồm **60 nhãn-frame duy nhất**
 | Mục được gợi ý mức nhẹ | 0 |
 | Mục chưa có cờ lỗi rõ | 3 |
 
-Không suy rộng 73.33% thành tỷ lệ toàn bộ 200 frame: mẫu ưu tiên hình học/ca khó và nhiều frame thuộc cùng track. Khi xác nhận, mỗi nhãn chỉ tính một lần theo mức cao nhất. Bảng QC1 Day 11 mà HTML giữ lại được dùng làm tham chiếu: vạch vẽ nhầm vật khác là QC1-03 mức nặng; phạm vi lane QC1-04, vùng lái QC1-07, đèn QC1-08, nhóm biển QC1-09, biển thừa/thiếu QC1-10. REVIEW-* chỉ là cột review_category mô tả. Chưa có toàn bộ định nghĩa QC2-13...20.
+Các số 13/44/73.33% mô tả phiếu trước sửa, không phải tỷ lệ lỗi của bản XML đã điều chỉnh. Cần QC lại để chốt số sau sửa. Không suy rộng 73.33% thành tỷ lệ toàn bộ 200 frame: mẫu ưu tiên hình học/ca khó và nhiều frame thuộc cùng track. Khi xác nhận, mỗi nhãn chỉ tính một lần theo mức cao nhất. Bảng QC1 Day 11 mà HTML giữ lại được dùng làm tham chiếu: vạch vẽ nhầm vật khác là QC1-03 mức nặng; phạm vi lane QC1-04, vùng lái QC1-07, đèn QC1-08, nhóm biển QC1-09, biển thừa/thiếu QC1-10. REVIEW-* chỉ là cột review_category mô tả. Chưa có toàn bộ định nghĩa QC2-13...20.
 
 QCD-25: đã xác minh metadata CC 10/10, còn xác nhận điều kiện góc máy/an toàn. QCD-26: ảnh nguồn, ảnh review và các crop minh chứng giữ local; báo cáo nộp không đính kèm ảnh. QCD-27: đủ count/width/name/order, 0 trùng byte; đối chiếu chuỗi 5 fps của raw khớp 10/10.
 

@@ -8,7 +8,7 @@ thu thập 10 clip giao thông Việt Nam, chuẩn hoá 200 frame, gán nhãn vi
 ## Kết quả kiểm hiện tại - 04/12/2026
 
 Theo yêu cầu cập nhật của coach, chỉ gửi [báo cáo lab](reports/lab_report.md).
-Dữ liệu, ảnh, annotation, script và log giữ local. Hướng xử lý đề xuất là **Rework**:
+Các file report, form, CSV, PDF và XML cần cho gói Drive được lưu trên GitHub; toàn bộ ảnh, video, script, log và bản sao lưu giữ local. `to_drive.zip` giữ local vì có chứa 200 frame chưa làm mờ. Hướng xử lý đề xuất là **Rework**:
 phiếu hỗ trợ rà soát có 13 mục được gợi ý mức nặng và 44 mục mức chính trên 60 nhãn-frame; người review cần xác nhận trước khi chốt QC.
 Hai cặp overlap hiện còn là bản sao cùng prelabel; chưa có hai round độc lập,
 team-gold hoặc quyết định coach. Các báo cáo không thay các bước này bằng số liệu giả.

@@ -1,0 +1,9 @@
+﻿case_id,clip,frame,description,choice_per_annotator,triage_class(A-D),cr_id,note
+EC-01,c02,11,Nhóm phản hồi drivable chưa kín/chưa phủ hết vùng đường.,ann1 và ann2 cùng drivable track 9 bỏ đường dưới xe và bao nắp ca-pô.,A,CR-HaiDang-02,"Kiểm polygon khép kín, phủ đủ vùng đường dưới xe và loại vỉa hè/nắp ca-pô."
+EC-02,c04,1,Banner quảng cáo đỏ bị nhận traffic_sign; biển cảnh báo bên phải bị bỏ sót.,ann1 track 0 bao banner; không có bản độc lập khác.,A,CR-HaiDang-01,Cặp đối chứng FP/FN; giữ crop banner và biển cảnh báo.
+EC-03,c06,1,GUTA CAFE bị nhận traffic_sign.,ann1 track 0 bao bảng quán.,A,CR-HaiDang-01,"Đối chiếu chức năng giao thông, đề nghị xoá."
+EC-04,c02,11,Traffic_light box gồm countdown; track sign 8 bao bảng thương mại.,ann1 và ann2 giống cùng prelabel; chưa phải bất đồng.,A,CR-HaiDang-01,"Sửa box đèn theo v0, kiểm/xoá bảng thương mại."
+EC-05,c05,11,"Polygon export co/giao chéo, khác preview mask và không phủ đường.",ann1 track 0 ở export thực tế; preview chỉ là tham khảo.,A,CR-HaiDang-03,Kiểm tương ứng đỉnh/keyframe và đối chiếu XML sau import.
+EC-06,c07,11,Biển cấm hình ô tô bị nhận traffic_light.,ann1 và ann2 cùng track 4 sai lớp.,A,CR-HaiDang-01,Sửa sang traffic_sign/prohibitory và rà vòng đời.
+EC-07,c09,20,Mưa/xe che vạch làm khó xác định đoạn nối; polygon cũng biến dạng.,"ann1 lane 2 chỉ có đoạn ngắn, drivable 1 cần vẽ lại.",C,CR-HaiDang-02,Giữ unknown nếu không đọc được; không khẳng định ID switch từ 1 frame.
+EC-08,c05,1-20,"Camera nhìn nghiêng về cửa hàng, không phù hợp rõ với yêu cầu nhìn trước.",Quan sát ảnh nguồn; không phải bất đồng annotator.,D,CR-HaiDang-03,"Nhờ coach xác nhận tính hợp lệ/loại clip, không thu thêm clip sau checkpoint."
