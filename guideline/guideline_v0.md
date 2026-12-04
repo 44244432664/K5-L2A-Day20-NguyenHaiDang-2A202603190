@@ -1,3 +1,5 @@
+> **Team decision needed:** The remote draft in [guideline_v0_remote_draft.md](guideline_v0_remote_draft.md) differs in classes, attributes, and tracking rules. This local draft matches the current CVAT label schema, but neither draft has been confirmed as the team standard. Reconcile them before annotation or CVAT setup.
+
 # Guideline v0 (one page)
 
 Scope: road elements only (Guideline Road v2.0). Vehicles, pedestrians and cyclists are **never** labeled;

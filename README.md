@@ -1,33 +1,68 @@
-# K5-L2A-Day20 — Road/SVM Video Labeling Workshop
+# Lab Ngày 20 - Xưởng nhãn video Road/SVM
 
-Team submission for Lab Day 20 (AI20K K5, VinUni): collect 10 Vietnamese dashcam clips, pre-label,
-independent annotation, inter-annotator agreement (IAA), controlled guideline change, QA and Release / Hold / Rework.
+Repository của bài thực hành **AI20K · AI in Action · VinUni**:
+thu thập 10 clip giao thông Việt Nam, chuẩn hoá 200 frame, gán nhãn video,
+đo mức đồng thuận, xử lý edge case, kiểm tra chất lượng và quyết định
+`Release / Hold / Rework`.
 
-- Author: Nguyen Hai Dang (2A202603190)
-- Team: _TBD_ · Date: _TBD_
+## Tài liệu lab
 
-## Layout (follows the lab's "Gói nộp" package)
+| Tài liệu                         | Mục đích                                    |
+| -------------------------------- | ------------------------------------------- |
+| [SUBMISSION.md](SUBMISSION.md)   | Quy trình làm bài và danh sách sản phẩm nộp |
+| [GUIDE.md](GUIDE.md)             | Hướng dẫn thao tác từng Task                |
+| [RULES.md](RULES.md)             | Quy tắc dữ liệu, nhãn, privacy và guideline |
+| [RUBRIC.md](RUBRIC.md)           | Tiêu chí chấm điểm                          |
+| [CHECKPOINTS.md](CHECKPOINTS.md) | Mốc kiểm tra và xử lý trễ giờ               |
 
-| Path | Content | Task |
-|---|---|---|
-| `raw/` | source videos `v01.mp4`… (git-ignored, keep in team Drive) | 0 |
-| `frames/c01…c10/` | 10 clips × 20 JPG, 1280 px wide, `team_cNN_%03d.jpg` | 0 |
-| `sources.csv` | source, license/consent, start_time, scene, overlap flag per clip | 0 |
-| `contact_sheet.jpg` | contact sheet of all clips (add after `make_clips`) | 0 |
-| `guideline/` | `guideline_v0.md`, `guideline_v1.md` (+ PDFs), `changelog.md` (each line has a CR ID) | 1, 5 |
-| `reports/prelabel_report.md` | model, keep / edit / delete / missed, 3 misses | 2 |
-| `cvat_export/overlap/` | 2 overlap clips: one CVAT video 1.1 per annotator + team-gold | 3, 6 |
-| `cvat_export/individual/` | own clips, `team_clip_annotator.xml` | 3 |
-| `reports/iaa_report.md` | F1, polyline deviation, kappa, ID switch, flicker (v0 and v1) | 4, 6 |
-| `edge_cases.csv` | ≥ 5 cases, triage class A–D | 5 |
-| `forms/` | ≥ 3 guideline-change proposals (`CR-team-n`) | 5 |
-| `qa/` | `qc2_sheet.csv` (≥ 60 labels), `QC_CODES.md`, `decision.md` | 6 |
-| `scripts/` | make_clips, check_dataset, prelabel_acceptance, iaa_video, check_tracks, gold_compare | 0–6 |
+## Cấu trúc bài nộp
 
-## Conventions
+| Path                          | Nội dung                                                                | Task |
+| ----------------------------- | ----------------------------------------------------------------------- | ---- |
+| `raw/`                        | Video nguồn `v01.mp4` ... `v10.mp4`; không commit, giữ trong team Drive | 0    |
+| `frames/c01` ... `frames/c10` | 10 clip × 20 JPG, rộng 1280 px                                          | 0    |
+| `sources.csv`                 | Nguồn, giấy phép/dồng ý, thời điểm bắt đầu, scene và overlap            | 0    |
+| `contact_sheet.jpg`           | Contact sheet của toàn bộ clip                                          | 0    |
+| `guideline/`                  | Guideline v0, guideline v1, changelog có mã CR                          | 1, 5 |
+| `reports/prelabel_report.md`  | Model và số keep/edit/delete/missed                                     | 2    |
+| `cvat_export/overlap/`        | 2 overlap clip: export từng annotator và team-gold                      | 3, 6 |
+| `cvat_export/individual/`     | Export nhãn của clip riêng                                              | 3    |
+| `reports/iaa_report.md`       | F1, độ lệch polyline, kappa, ID switch, flicker v0/v1                   | 4, 6 |
+| `edge_cases.csv`              | Tối thiểu 5 edge case, phân loại A-D                                    | 5    |
+| `forms/`                      | Tối thiểu 3 đề xuất sửa guideline với mã CR                             | 5    |
+| `qa/`                         | QC2 sheet, mã lỗi và memo quyết định                                    | 6    |
+| `scripts/`                    | Script hỗ trợ Task 0-6                                                  | 0-6  |
 
-- Data: exactly 10 clips × 20 frames (5 fps, 4 s), 2 overlap clips, 8 own clips; no clip without a valid `sources.csv` row.
-- CVAT export names: `team_cNN_annN.xml` (e.g. `teamA_c01_ann1.xml`); gold: `teamA_c01_gold.xml`.
-- No verbal guideline changes: every change goes through a form (`CR-team-number`).
-- Privacy: blur plates/faces and hide GPS in any image leaving the team folder; raw videos are not committed.
-- Labels follow Guideline Road v2.0 (road elements only, no vehicles/pedestrians).
+## Quy tắc tên file
+
+- Export CVAT: `team_cNN_annN.xml`, ví dụ `teamA_c01_ann1.xml`.
+- Team-gold: `teamA_c01_gold.xml`.
+- Clip: `c01` ... `c10`.
+- Frame: `teamA_c01_001.jpg` ... `teamA_c01_020.jpg`.
+
+## Quy trình ngắn
+
+1. Thu thập và chuẩn hoá dữ liệu.
+2. Viết guideline v0.
+3. Chạy và đánh giá pre-label.
+4. Gán nhãn độc lập ở Round 1.
+5. Đo đồng thuận v0.
+6. Xử lý edge case và gửi form sửa guideline.
+7. Cập nhật guideline v1.
+8. Gán lại ở Round 2 và chốt team-gold.
+9. Kiểm tra QC 2 và ghi memo quyết định.
+10. Trình bày 5 slide và nộp bài.
+
+Chi tiết xem [SUBMISSION.md](SUBMISSION.md) và [GUIDE.md](GUIDE.md).
+
+## Quy tắc quan trọng
+
+- Chỉ gán phần tử đường theo Guideline Road v2.0.
+- Không gán xe hoặc người đi bộ.
+- Không gán thiếu nguồn hoặc clip không có giấy phép/dồng ý.
+- Không commit hoặc gửi video gốc qua email.
+- Không sửa guideline bằng lời nói; mọi thay đổi đi qua form.
+- Làm mờ biển số, khuôn mặt và che tọa độ GPS trước khi chia sẻ ảnh.
+
+Xem [RULES.md](RULES.md), [RUBRIC.md](RUBRIC.md) và
+[CHECKPOINTS.md](CHECKPOINTS.md) để biết quy tắc, điểm số và mốc kiểm tra.
