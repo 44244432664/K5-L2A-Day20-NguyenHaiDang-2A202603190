@@ -12,5 +12,9 @@
 4. When a new track starts:
 5. Attributes that change over time (change only at the real change frame):
 
+## No-label zones
+Overlay text (time, speed, GPS), hood, windshield dirt:
+- _TBD_
+
 ## Open cases
 - _TBD_

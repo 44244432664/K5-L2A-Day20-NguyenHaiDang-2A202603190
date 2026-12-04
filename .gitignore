@@ -1,6 +1,6 @@
-# Raw video clips are not committed (see slides/CREDITS.md for sources)
-data/clips/*
-!data/clips/.gitkeep
+# Raw source videos are never committed or emailed (keep in team Drive)
+raw/*
+!raw/.gitkeep
 *.mp4
 *.mov
 __pycache__/

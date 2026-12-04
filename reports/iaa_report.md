@@ -1,6 +1,7 @@
 # IAA report
 
-Overlap clip: _clip_ · Annotators: _A, B, C_
+Overlap clips (2): _cNN (scene), cNN (scene)_ · Annotators: _A, B, C_
+Note: compare v0 vs v1 of this team; only compare with other teams on the same scene type.
 
 | Metric | v0 | v1 |
 |---|---|---|
@@ -15,4 +16,4 @@ Overlap clip: _clip_ · Annotators: _A, B, C_
 2.
 3.
 
-## Triage (A wrong person / B ambiguous rule / C too blurry)
+## Triage (A one person wrong / B ambiguous rule / C too blurry / D data error: overlay text, glare, dirty glass, duplicate frames)

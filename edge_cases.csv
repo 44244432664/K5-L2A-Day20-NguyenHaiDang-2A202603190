@@ -1,1 +1,1 @@
-case_id,clip,frame,description,choice_per_annotator,triage_class,cr_id
+case_id,clip,frame,description,choice_per_annotator,triage_class(A-D),cr_id,note
