@@ -13,6 +13,7 @@ task gold riêng cho từng clip overlap. Script không nhập pre-label và kh�
 
    CVAT SDK được ghim ở phiên bản 2.84.0. Kiểm tra phiên bản server thực tế và điều chỉnh nếu cần;
    phiên bản server chưa được xác minh trong lần ghi tài liệu này.
+
 2. Sao chép `personal/src/.env.example` thành `.env` ở thư mục gốc. Điền `TEAM`, `CVAT_HOST` và một
    trong hai cách xác thực: `CVAT_USER` kèm `CVAT_PASSWORD`, hoặc `CVAT_TOKEN` (personal access token
    của CVAT). Chỉ điền `CVAT_ORG` khi dùng organization. Git đã bỏ qua `.env`; không commit thông tin
