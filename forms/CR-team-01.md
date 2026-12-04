@@ -1,9 +1,0 @@
-- cr_id: CR-team-01
-- team / proposer:
-- evidence: clip_xx fNN–fMM
-- current_rule:
-- problem:
-- proposed_rule:
-- impact:
-- status: (coach)
-- coach_note: (coach)

@@ -5,6 +5,17 @@ thu thập 10 clip giao thông Việt Nam, chuẩn hoá 200 frame, gán nhãn vi
 đo mức đồng thuận, xử lý edge case, kiểm tra chất lượng và quyết định
 `Release / Hold / Rework`.
 
+## Kết quả kiểm hiện tại - 04/12/2026
+
+Theo yêu cầu cập nhật của coach, chỉ gửi [báo cáo lab](reports/lab_report.md).
+Dữ liệu, ảnh, annotation, script và log giữ local. Hướng xử lý đề xuất là **Rework**:
+phiếu hỗ trợ rà soát có 13 mục được gợi ý mức nặng và 44 mục mức chính trên 60 nhãn-frame; người review cần xác nhận trước khi chốt QC.
+Hai cặp overlap hiện còn là bản sao cùng prelabel; chưa có hai round độc lập,
+team-gold hoặc quyết định coach. Các báo cáo không thay các bước này bằng số liệu giả.
+
+Báo cáo chuyên mục: [prelabel](reports/prelabel_report.md), [đồng thuận](reports/iaa_report.md), [memo](reports/decision.md).
+Ba form đề xuất: [CR-HaiDang-01](forms/CR-HaiDang-01.md), [CR-HaiDang-02](forms/CR-HaiDang-02.md), [CR-HaiDang-03](forms/CR-HaiDang-03.md).
+
 ## Tài liệu lab
 
 | Tài liệu                         | Mục đích                                    |
@@ -15,7 +26,9 @@ thu thập 10 clip giao thông Việt Nam, chuẩn hoá 200 frame, gán nhãn vi
 | [RUBRIC.md](RUBRIC.md)           | Tiêu chí chấm điểm                          |
 | [CHECKPOINTS.md](CHECKPOINTS.md) | Mốc kiểm tra và xử lý trễ giờ               |
 
-## Cấu trúc bài nộp
+## Cấu trúc làm việc local
+
+Bảng dưới mô tả tài liệu và dữ liệu làm bài; file gửi coach chỉ là `reports/lab_report.md`.
 
 | Path                          | Nội dung                                                                | Task |
 | ----------------------------- | ----------------------------------------------------------------------- | ---- |
@@ -51,7 +64,7 @@ thu thập 10 clip giao thông Việt Nam, chuẩn hoá 200 frame, gán nhãn vi
 7. Cập nhật guideline v1.
 8. Gán lại ở Round 2 và chốt team-gold.
 9. Kiểm tra QC 2 và ghi memo quyết định.
-10. Trình bày 5 slide và nộp bài.
+10. Gửi báo cáo theo yêu cầu cập nhật của coach.
 
 Chi tiết xem [SUBMISSION.md](SUBMISSION.md) và [GUIDE.md](GUIDE.md).
 
